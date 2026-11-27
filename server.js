@@ -22,6 +22,7 @@ const crypto = require("crypto");
 
 const http = createServer((req, res) => res.end("ok"));
 // v2.1 (24/out/2026): jogo "uninogwarts" (dupla de aventura) e o repasse "eco"
+// v2.2 (26/nov/2026): jogo "paciente" (paciente virtual, até 60 aparelhos)
 
 const io = new Server(http, {
   cors: {
@@ -57,6 +58,7 @@ const JOGOS = {
   pielonefrite: { min: 2, max: 4, tipos: null },
   replicacao: { min: 2, max: 4, tipos: null },
   investigacao: { min: 1, max: 12, tipos: null, privados: ["resp"], maxDados: 6000 },
+  paciente: { min: 1, max: 60, tipos: null },   // paciente virtual: cada aluno no seu celular (equipes de até 6, até 60 aparelhos)
   uninogwarts: { min: 1, max: 1, tipos: null, eco: 60000 },   // dupla de aventura: quem cria a sala + 1 amigo
   teste: { min: 1, max: 4, tipos: null },
 };
